@@ -179,6 +179,9 @@ class MediaLibrary:
         collision-suffixed) filename; the filename is the media id.
         """
         name = _safe_name(filename)
+        # The loader reserves the segment before the first dot for image IDs.
+        if _is_short_id(name.partition(".")[0]):
+            name = "attachment-" + name
         os.makedirs(self._dir, exist_ok=True)
         stem, dot, ext = name.rpartition(".")
         candidate = name
